@@ -21,8 +21,12 @@ function validate(line: string): void {
   if (/[\u0000-\u001f]/.test(line)) {
     throw new Error("entry must not contain control characters");
   }
-  if (line.length > 140) {
-    throw new Error(`entry is ${line.length} chars, over the 140-char cap`);
+  const chars = [...line].length;
+  if (chars > 140) {
+    throw new Error(`entry is ${chars} chars, over the 140-char cap`);
+  }
+  if (chars < 1) {
+    throw new Error("entry must be at least 1 character");
   }
   if (line.includes("\n")) {
     throw new Error("entry must be a single line");
